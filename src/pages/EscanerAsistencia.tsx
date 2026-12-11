@@ -32,10 +32,10 @@ export default function EscanerAsistencia() {
     
     const iniciarCamara = async () => {
       try {
-        const qrboxSize = Math.min(window.innerWidth, window.innerHeight) * 0.6;
+        const qrboxSize = Math.min(window.innerWidth, window.innerHeight) * 0.75;
         await html5QrCode.start(
           { facingMode: "environment" },
-          { fps: 10, qrbox: { width: qrboxSize, height: qrboxSize } },
+          { fps: 15, qrbox: { width: qrboxSize, height: qrboxSize } },
           async (decodedText) => {
             if (!escaneando) return;
             setEscaneando(false);
@@ -62,7 +62,7 @@ export default function EscanerAsistencia() {
               setResultado(null);
               setEscaneando(true);
               html5QrCode.resume();
-            }, 3000);
+            }, 2000);
           },
           () => {}
         );
@@ -126,16 +126,16 @@ export default function EscanerAsistencia() {
         >
           {resultado.estado === 'exito' && (
             <>
-              <svg className="text-white mb-6" width={80} height={80} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="text-white mb-8 mx-auto" width={100} height={100} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                 <polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
-              <h1 className="text-white font-black text-6xl sm:text-7xl uppercase tracking-widest mb-6">Asistió</h1>
-              <p className="text-white/80 text-lg sm:text-xl font-medium mb-4">{resultado.hora}</p>
-              <div className="bg-white/20 backdrop-blur rounded-2xl px-8 py-5 text-center max-w-sm w-full mx-4">
-                <p className="text-white font-bold text-xl sm:text-2xl uppercase">{resultado.padre?.asociado_nombre}</p>
+              <h1 className="text-white font-black text-5xl sm:text-6xl uppercase tracking-widest mb-4">Asistió</h1>
+              <p className="text-white/80 text-base sm:text-lg font-medium mb-2">{resultado.hora}</p>
+              <div className="bg-white/20 backdrop-blur rounded-2xl px-10 py-6 text-center max-w-md mx-auto">
+                <p className="text-white font-bold text-2xl sm:text-3xl uppercase">{resultado.padre?.asociado_nombre}</p>
                 {resultado.grados && (
-                  <p className="text-white/80 font-semibold text-base mt-2">{resultado.grados}</p>
+                  <p className="text-white/80 font-semibold text-base md:text-lg mt-2">{resultado.grados}</p>
                 )}
               </div>
             </>
@@ -143,25 +143,25 @@ export default function EscanerAsistencia() {
 
           {resultado.estado === 'duplicado' && (
             <>
-              <svg className="text-white mb-6" width={80} height={80} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="text-white mb-8 mx-auto" width={100} height={100} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
               <h1 className="text-white font-black text-5xl sm:text-6xl uppercase tracking-widest mb-4">Ya escaneado</h1>
-              <p className="text-white/80 text-lg sm:text-xl font-medium">{resultado.mensaje}</p>
+              <p className="text-white/80 text-base sm:text-xl font-medium">{resultado.mensaje}</p>
             </>
           )}
 
           {resultado.estado === 'error' && (
             <>
-              <svg className="text-white mb-6" width={80} height={80} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="text-white mb-8 mx-auto" width={100} height={100} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="15" y1="9" x2="9" y2="15"/>
                 <line x1="9" y1="9" x2="15" y2="15"/>
               </svg>
               <h1 className="text-white font-black text-4xl sm:text-5xl uppercase tracking-widest mb-4">Error</h1>
-              <p className="text-white/80 text-lg font-medium">{resultado.mensaje}</p>
+              <p className="text-white/80 text-base sm:text-lg font-medium">{resultado.mensaje}</p>
             </>
           )}
         </div>

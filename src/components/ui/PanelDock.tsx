@@ -1,6 +1,6 @@
 'use client'
 
-import { Home, Users, ClipboardCheck, QrCode, Settings } from 'lucide-react'
+import { Home, Users, ClipboardCheck, QrCode, Settings, LogOut, ScanLine } from 'lucide-react'
 import type { ReactNode } from 'react'
 import Dock from './Dock'
 import type { DockItemData, DockSide } from './Dock'
@@ -11,6 +11,8 @@ type PanelDockProps = {
   vista: Vista
   onNavigate: (vista: Vista) => void
   position?: DockSide
+  onOpenScanner?: () => void
+  onLogout?: () => void
 }
 
 const glyph = (icon: ReactNode) => (
@@ -25,13 +27,38 @@ const ITEMS: Array<{ vista: Vista; label: string; icon: ReactNode }> = [
   { vista: 'configuracion', label: 'Configuración', icon: glyph(<Settings size={22} strokeWidth={1.8} />) }
 ]
 
-export function PanelDock({ vista, onNavigate, position = 'bottom' }: PanelDockProps) {
+export function PanelDock({
+  vista,
+  onNavigate,
+  position = 'bottom',
+  onOpenScanner,
+  onLogout
+}: PanelDockProps) {
   const items: DockItemData[] = ITEMS.map((item) => ({
     icon: item.icon,
     label: item.label,
     active: vista === item.vista,
     onClick: () => onNavigate(item.vista)
   }))
+
+  if (onOpenScanner) {
+    items.push({
+      icon: glyph(<ScanLine size={22} strokeWidth={1.8} />),
+      label: 'Escáner QR',
+      onClick: onOpenScanner
+    })
+  }
+
+  if (onLogout) {
+    items.push(
+      { separator: true },
+      {
+        icon: glyph(<LogOut size={22} strokeWidth={1.8} />),
+        label: 'Cerrar sesión',
+        onClick: onLogout
+      }
+    )
+  }
 
   return (
     <div className="pointer-events-none fixed inset-0 z-40">

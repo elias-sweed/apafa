@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '../lib/supabase';
 import FilterBar from '../components/parents/FilterBar';
 import EditModal from '../components/parents/EditModal';
 import AddParentModal from '../components/parents/AddParentModal';
@@ -17,8 +19,17 @@ import { PanelDock, type Vista } from '../components/ui/PanelDock';
 import { AdminCard } from '../components/ui/AdminCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
-const TITULOS: Record<string, { title: string; description: string }> = {
-  inicio: { title: 'Panel de Control', description: 'Resumen general del padrón y accesos rápidos.' },
+interface ParentRow {
+  id: number;
+  asociado_nombre?: string | null;
+  asociado_dni?: string | null;
+  estudiante?: string | null;
+  grado?: string | null;
+  seccion?: string | null;
+  nivel?: string | null;
+}
+
+const TITULOS: Record<string, { title: string; description: string }> = {  inicio: { title: 'Panel de Control', description: 'Resumen general del padrón y accesos rápidos.' },
   padres: { title: 'Datos de Padres', description: 'Gestión del padrón general de asociados.' },
   asistencia: { title: 'Asistencia', description: 'Registro de asistencia y control de inasistentes.' },
   qrs: { title: 'QRs Generados', description: 'Carnets y códigos QR listos para imprimir.' },
@@ -28,9 +39,10 @@ const TITULOS: Record<string, { title: string; description: string }> = {
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<string>('inicio');
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedParent, setSelectedParent] = useState(null);
+  const [selectedParent, setSelectedParent] = useState<ParentRow | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   const defaultFilters = {
@@ -102,15 +114,26 @@ export default function Dashboard() {
     onError: (err) => toast.error('Error al eliminar: ' + (err as Error).message),
   });
 
-  const handleEdit = (parent: any) => {
+  const handleEdit = (parent: ParentRow) => {
     setSelectedParent(parent);
     setIsModalOpen(true);
   };
 
-  const handleDelete = (rows: any[]) => {
+  const handleDelete = (rows: ParentRow[]) => {
     const display = rows[0]?.asociado_nombre || `DNI: ${rows[0]?.asociado_dni || '?'}`;
     if (!confirm(`¿Eliminar a ${display} y todos sus hijos del padrón?`)) return;
     deleteMutation.mutate(rows.map(r => r.id));
+  };
+
+  const handleOpenScanner = () => {
+    navigate('/escanear');
+  };
+
+  const handleLogout = async () => {
+    if (!confirm('¿Cerrar sesión?')) return;
+    await supabase.auth.signOut();
+    toast.success('Sesión cerrada');
+    navigate('/', { replace: true });
   };
 
   const rows = data?.items || [];
@@ -121,7 +144,13 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen text-white">
-      <PanelDock vista={activeTab as Vista} onNavigate={handleTabChange} position="bottom" />
+      <PanelDock
+        vista={activeTab as Vista}
+        onNavigate={handleTabChange}
+        position="bottom"
+        onOpenScanner={handleOpenScanner}
+        onLogout={handleLogout}
+      />
 
       <main data-dock="bottom" className="min-h-screen px-4 pb-28 pt-4 sm:px-8 sm:pt-5">
         <div className="max-w-6xl mx-auto mt-6 space-y-6">
@@ -195,7 +224,7 @@ export default function Dashboard() {
                               const name = (row.asociado_nombre || '').trim().toUpperCase();
                               if (row.asociado_dni && name) nameToDNI[name] ||= row.asociado_dni;
                             }
-                            const groups = new Map<string, { rows: any[]; dni: string; displayName: string }>();
+                            const groups = new Map<string, { rows: ParentRow[]; dni: string; displayName: string }>();
                             const seenStudents = new Map<string, Set<string>>();
                             for (const row of rows) {
                               const name = (row.asociado_nombre || '').trim().toUpperCase();
@@ -217,7 +246,7 @@ export default function Dashboard() {
                                 </td>
                                 <td className="px-4 py-3 align-top">
                                   <div className="space-y-1">
-                                    {group.rows.map((r: any) => (
+                                    {group.rows.map((r) => (
                                       <div key={r.id} className="text-[11px] text-dash-text-muted leading-tight">
                                         <span className="px-1.5 py-0.5 bg-dash-surface-elevated rounded text-[10px] font-medium uppercase">{r.grado} "{r.seccion}"</span>
                                         <span className="ml-1">{r.estudiante}</span>

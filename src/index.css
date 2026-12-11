@@ -26,7 +26,7 @@
   }
 
   .dashboard-main {
-    @apply ml-64 flex-1 p-8 pb-16 print:ml-0 print:p-0;
+    @apply flex-1 p-8 pb-16 print:ml-0 print:p-0;
     scroll-behavior: smooth;
   }
 

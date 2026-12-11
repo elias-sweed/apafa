@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import Sidebar from '../components/Sidebar';
 import FilterBar from '../components/parents/FilterBar';
 import EditModal from '../components/parents/EditModal';
 import AddParentModal from '../components/parents/AddParentModal';
@@ -96,11 +95,6 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard-theme">
-      
-      {/* SIDEBAR */}
-      <div className="print:hidden">
-        <Sidebar activeTab={activeTab} setActiveTab={handleTabChange} />
-      </div>
       
       <main className="dashboard-main">
         

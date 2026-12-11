@@ -13,6 +13,7 @@ interface DockProps {
   items: DockItem[];
   onSelect: (id: string) => void;
   position?: "bottom" | "top" | "left" | "right";
+  activeId?: string;
 }
 
 const DOCK_POSITIONS = {
@@ -22,7 +23,7 @@ const DOCK_POSITIONS = {
   right: "right-0 top-1/2 -translate-y-1/2",
 };
 
-export default function Dock({ items, onSelect, position = "bottom" }: DockProps) {
+export default function Dock({ items, onSelect, position = "bottom", activeId }: DockProps) {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -46,7 +47,7 @@ export default function Dock({ items, onSelect, position = "bottom" }: DockProps
   return (
     <div
       ref={dockRef}
-      className={`fixed ${DOCK_POSITIONS[position]} pointer-events-auto z-50 transition-all duration-500 ease-out`}
+      className={`fixed ${DOCK_POSITIONS[position]} pointer-events-auto z-50 transition-all duration-700 ease-out`}
       style={{
         WebkitTapHighlightColor: "transparent",
       }}
@@ -54,16 +55,22 @@ export default function Dock({ items, onSelect, position = "bottom" }: DockProps
       {items.map((item) => (
         <div
           key={item.id}
-          className={`relative group inline-flex items-center cursor-pointer ${hoveredItem === item.id ? "scale-105" : "scale-100"} transition-transform duration-150`}
+          className={`relative group inline-flex items-center cursor-pointer ${
+            activeId === item.id ? "bg-navy-900/30 scale-105" : "scale-100"
+          } transition-transform duration-300 ease-in-out`}
           onClick={() => handleItemClick(item.id)}
           onMouseEnter={() => setHoveredItem(item.id)}
           onMouseLeave={() => setHoveredItem(null)}
         >
-          <div className="relative w-10 h-10 flex items-center justify-center rounded-lg bg-slate-800/50 backdrop-blur-sm group-hover:bg-slate-800/80 transition-colors">
+          <div
+            className="relative w-10 h-10 flex items-center justify-center rounded-lg bg-navy-900/80 backdrop-blur-sm group-hover:bg-navy-900/90 transition-colors"
+          >
             {item.icon}
           </div>
           {item.label && (
-            <div className="absolute -bottom-1 w-full text-center text-xs text-slate-400 group-hover:text-slate-200 transition-opacity duration-150">
+            <div
+              className="absolute -bottom-1 w-full text-center text-xs text-slate-400 group-hover:text-slate-200 transition-opacity duration-150"
+            >
               {item.label}
             </div>
           )}

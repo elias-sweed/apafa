@@ -297,6 +297,7 @@ export default function Dashboard() {
         items={defaultDockItems}
         onSelect={(id) => setActiveTab(id)}
         position="bottom"
+        activeId={activeTab}
       />
 
     </div>

@@ -63,7 +63,8 @@ export default function Login() {
       toast.success("¡Bienvenido al sistema!");
       navigate('/dashboard');
     },
-    onError: (_: unknown) => { 
+// eslint-disable-line no-unused-vars
+    onError: (_) => { 
       const newAttempts = attempts + 1;
       setAttempts(newAttempts);
       localStorage.setItem('apafa_login_attempts', newAttempts.toString());
@@ -99,7 +100,7 @@ export default function Login() {
       <div className="absolute inset-0 pointer-events-none">
         <LightRays
           raysOrigin="top-center"
-          raysColor="#C30913"
+          raysColor="#ffffff"
           raysSpeed={0.5}
           lightSpread={0.6}
           rayLength={2.5}

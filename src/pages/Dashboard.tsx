@@ -10,9 +10,10 @@ import AsistenciaTab from '../components/attendance/AsistenciaTab';
 import ConfigTab from '../components/settings/ConfigTab';
 import { parentService } from '../services/parentService';
 import { formatParentNumero } from '../components/parents/ParentFormFields';
-import { ChevronLeft, ChevronRight, Pencil, Trash2, Plus } from 'lucide-react';
+import { Home, Users, ClipboardCheck, QrCode, Settings, ChevronLeft, ChevronRight, Pencil, Trash2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { unregisterTodayPadronIds } from '../utils/todayPadronIds';
+import Dock from '../components/Dock';
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState('inicio');
@@ -296,6 +297,52 @@ export default function Dashboard() {
         )}
 
       </main>
+
+      {/* MAC OS STYLE DOCK */}
+      <Dock
+        items={[
+          {
+            id: "home",
+            icon: <Home size={20} className="text-slate-300" />,
+            label: "Inicio",
+            onClick: () => setActiveTab("inicio"),
+            active: activeTab === "inicio",
+          },
+          {
+            id: "parents",
+            icon: <Users size={20} className="text-slate-300" />,
+            label: "Padres",
+            onClick: () => setActiveTab("padres"),
+            active: activeTab === "padres",
+          },
+          {
+            id: "asistencia",
+            icon: <ClipboardCheck size={20} className="text-slate-300" />,
+            label: "Asistencia",
+            onClick: () => setActiveTab("asistencia"),
+            active: activeTab === "asistencia",
+          },
+          {
+            id: "qrs",
+            icon: <QrCode size={20} className="text-slate-300" />,
+            label: "QRs",
+            onClick: () => setActiveTab("qrs"),
+            active: activeTab === "qrs",
+          },
+          {
+            id: "config",
+            icon: <Settings size={20} className="text-slate-300" />,
+            label: "Configuración",
+            onClick: () => setActiveTab("configuracion"),
+            active: activeTab === "configuracion" || activeTab === "config",
+          },
+        ]}
+        position="bottom"
+        onSelect={(item) => {
+          setActiveTab(item.id);
+        }}
+      />
+
     </div>
   );
 }

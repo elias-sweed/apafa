@@ -1,0 +1,77 @@
+"use client";
+
+// @ts-ignore
+import React, { useState, useRef, useEffect } from "react";
+// @ts-ignore
+import { Users, Home, Settings, QrCode, ClipboardCheck } from "lucide-react";
+
+interface DockItem {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  onClick?: () => void;
+  active?: boolean;
+  children?: DockItem[];
+}
+
+interface DockProps {
+  items: DockItem[];
+  position?: "bottom" | "top" | "left" | "right";
+  onSelect?: (item: DockItem) => void;
+}
+
+const DOCK_POSITIONS = {
+  bottom: "bottom-0 left-1/2 -translate-x-1/2",
+  top: "top-0 left-1/2 -translate-x-1/2",
+  left: "left-0 top-1/2 -translate-y-1/2",
+  right: "right-0 top-1/2 -translate-y-1/2",
+};
+
+export default function Dock({ items, position = "bottom" }: DockProps) {
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+
+  // Efecto para detectar clics fuera del dock
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (!dockRef.current?.contains(target) && hoveredItem) {
+        setHoveredItem(null);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [hoveredItem]);
+
+  return (
+    <div
+      ref={dockRef}
+      className={`fixed ${DOCK_POSITIONS[position]} pointer-events-none z-50 transition-all duration-500 ease-out`}
+      style={{
+        WebkitTapHighlightColor: "transparent",
+      }}
+    >
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className={`relative group inline-flex items-center cursor-pointer ${hoveredItem === item.id ? "scale-105" : "scale-100"} transition-transform duration-150`}
+          onClick={() => item.onClick && item.onClick()}
+          onMouseEnter={() => setHoveredItem(item.id)}
+          onMouseLeave={() => setHoveredItem(null)}
+        >
+          <div className="relative w-10 h-10 flex items-center justify-center rounded-lg bg-slate-800/50 backdrop-blur-sm group-hover:bg-slate-800/80 transition-colors">
+            {item.icon}
+          </div>
+          {item.label && (
+            <div className="absolute -bottom-1 w-full text-center text-xs text-slate-400 group-hover:text-slate-200 transition-opacity duration-150">
+              {item.label}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Export types for use if needed
+export type { DockItem };

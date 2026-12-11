@@ -28,6 +28,7 @@
   --color-gold-400: #dfbf62;
   --color-gold-500: #c9a227;
 --color-gold-600: #a37f16;
+}
 
 /* View Transitions API para transiciones entre vistas */
 :root {

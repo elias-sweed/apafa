@@ -27,7 +27,61 @@
   --color-gold-300: #ecd68f;
   --color-gold-400: #dfbf62;
   --color-gold-500: #c9a227;
---color-gold-600: #a37f16;
+  --color-gold-600: #a37f16;
+}
+
+:root {
+  /* Tint del fondo animado compartido por panel, login y dashboard. */
+  --primary: #3b82f6;
+}
+
+@font-face {
+  font-family: "Bungee Spice";
+  src: url("./assets/Fonts/Tittle_Bungee_Spice/BungeeSpice-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("./assets/Fonts/Text_Ubuntu_Mono/UbuntuMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("./assets/Fonts/Text_Ubuntu_Mono/UbuntuMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #03040b;
+  font-family: "Ubuntu Mono", monospace;
+  color: #e2e8f0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Ubuntu Mono", monospace;
+}
+
+.font-display {
+  font-family: "Bungee Spice", sans-serif;
 }
 
 /* View Transitions API para transiciones entre vistas */
@@ -40,11 +94,12 @@ main[data-vt] > * {
   isolation: isolate;
 }
 
-/* Transiciones de salida y entrada raíz */
-::view-transition(root) {
-  animation: 0s ease-out;
+/* Transiciones entre vistas de las secciones del panel. */
+main[data-dock] {
+  view-transition-name: contenido-panel;
 }
 
+/* Transiciones de salida y entrada raíz */
 ::view-transition-old(root) {
   animation: transicion-salida 220ms ease both;
   contain: style paint;
@@ -105,7 +160,7 @@ main[data-vt] > * {
 @layer components {
   /* ─── Layout del dashboard ─── */
   .dashboard-theme {
-    @apply flex min-h-screen bg-dash-bg text-dash-text print:bg-white print:text-black;
+    @apply min-h-screen text-dash-text print:bg-white print:text-black;
   }
 
   .dashboard-main {
@@ -136,27 +191,27 @@ main[data-vt] > * {
 
   /* ─── Superficies ─── */
   .theme-card {
-    @apply bg-dash-surface rounded-xl shadow-sm border border-dash-border overflow-hidden;
+    @apply bg-white/[0.04] rounded-3xl border border-white/10 backdrop-blur-xl shadow-[0_24px_80px_-48px_rgba(0,0,0,0.95)] overflow-hidden;
   }
 
   .theme-panel {
-    @apply bg-dash-surface p-4 rounded-xl shadow-sm border border-dash-border;
+    @apply bg-white/[0.04] p-4 rounded-2xl border border-white/10 backdrop-blur-xl;
   }
 
   .theme-stat-card {
-    @apply bg-dash-surface p-6 rounded-xl border border-dash-border shadow-sm flex items-center gap-4;
+    @apply bg-white/[0.04] p-6 rounded-3xl border border-white/10 backdrop-blur-xl shadow-[0_24px_80px_-48px_rgba(0,0,0,0.95)] flex items-center gap-4;
   }
 
   .theme-card-header {
-    @apply flex justify-between items-center p-4 border-b border-dash-border print:hidden;
+    @apply flex justify-between items-center p-4 border-b border-white/10 print:hidden;
   }
 
   .theme-card-section-header {
-    @apply border-b border-dash-border-subtle p-6 bg-dash-surface-muted flex items-center gap-3;
+    @apply border-b border-white/10 p-6 bg-white/[0.03] backdrop-blur-xl flex items-center gap-3;
   }
 
   .theme-inner-panel {
-    @apply bg-dash-surface-muted border border-dash-border rounded-xl p-4;
+    @apply bg-white/[0.04] border border-white/10 rounded-2xl p-4 backdrop-blur-xl;
   }
 
   /* ─── Formularios ─── */
@@ -178,16 +233,16 @@ main[data-vt] > * {
 
   /* ─── Tablas ─── */
   .theme-table-head {
-    @apply bg-dash-surface-muted border-b border-dash-border text-dash-text-muted
+    @apply bg-white/[0.03] border-b border-white/10 text-slate-400
            uppercase text-[11px] font-semibold tracking-wider;
   }
 
   .theme-table-row {
-    @apply hover:bg-blue-500/5 transition-colors;
+    @apply hover:bg-blue-500/[0.06] transition-colors;
   }
 
   .theme-table-divide {
-    @apply divide-y divide-dash-border-subtle;
+    @apply divide-y divide-white/5;
   }
 
   /* ─── Botones ─── */
@@ -216,7 +271,7 @@ main[data-vt] > * {
 
   /* ─── Paginación / estados ─── */
   .theme-pagination {
-    @apply mt-6 p-4 bg-dash-surface shadow-sm rounded-xl border border-dash-border
+    @apply mt-6 p-4 bg-white/[0.04] backdrop-blur-xl rounded-2xl border border-white/10
            flex justify-between items-center print:hidden;
   }
 
@@ -287,8 +342,8 @@ main[data-vt] > * {
 
   /* ─── Accesos rápidos / tarjetas interactivas ─── */
   .theme-action-card {
-    @apply flex items-center justify-between p-6 bg-dash-surface border border-dash-border
-           rounded-xl shadow-sm hover:border-blue-500/50 hover:shadow-md transition-all;
+    @apply flex items-center justify-between p-6 bg-white/[0.04] border border-white/10
+           rounded-2xl backdrop-blur-xl hover:border-blue-400/50 hover:bg-white/[0.07] transition-all;
   }
 
   .theme-action-icon {
@@ -309,7 +364,7 @@ main[data-vt] > * {
 
   /* ─── Login / auth ─── */
   .auth-theme {
-    @apply min-h-screen bg-auth-bg flex items-center justify-center p-4 relative overflow-hidden;
+    @apply min-h-screen flex items-center justify-center p-4 relative overflow-hidden;
   }
 
   .auth-card {
@@ -387,16 +442,7 @@ main[data-vt] > * {
   }
   
   .dashboard-theme {
-    @apply flex min-h-screen bg-dash-bg text-dash-text print:bg-white print:text-black relative overflow-hidden;
-  }
-  
-  .dashboard-theme::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: 
-      linear-gradient(180deg, #0b1120 0%, #0f172a 35%, #1e293b 100%);
-    z-index: -1;
+    @apply min-h-screen text-dash-text print:bg-white print:text-black relative;
   }
   
   .dock-accent {
@@ -426,6 +472,33 @@ main[data-vt] > * {
   @keyframes dock-pulse {
     0%, 100% { opacity: 0.2; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(1.1); }
+  }
+}
+
+/* Entrada suave de cada sección al cambiar de vista. */
+.seccion-entrada {
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

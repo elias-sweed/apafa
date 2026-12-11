@@ -19,9 +19,10 @@ export default function InicioTab({ setActiveTab }: { setActiveTab: (tab: string
   return (
     <div className="space-y-8 animate-fade-in">
       
-      <div className="bg-linear-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-white shadow-lg">
-        <h2 className="text-3xl font-bold mb-2">¡Bienvenido al Sistema APAFA!</h2>
-        <p className="text-blue-100 text-lg">Panel de control de la I.E. Jimenez Pimentel - Año 2026</p>
+      <div className="bg-linear-to-br from-blue-500/15 via-white/[0.04] to-transparent border border-white/10 rounded-3xl p-8 text-white backdrop-blur-xl shadow-[0_24px_80px_-48px_rgba(0,0,0,0.95)]">
+        <p className="text-[10px] uppercase tracking-[0.22em] text-blue-200/70 mb-2">Sistema APAFA</p>
+        <h2 className="text-3xl font-bold mb-2">¡Bienvenido al Panel de Control!</h2>
+        <p className="text-slate-300 text-lg">I.E. Jimenez Pimentel · Año 2026</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

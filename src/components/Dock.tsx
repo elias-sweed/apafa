@@ -1,23 +1,18 @@
 "use client";
 
-// @ts-ignore
 import React, { useState, useRef, useEffect } from "react";
-// @ts-ignore
-import { Users, Home, Settings, QrCode, ClipboardCheck } from "lucide-react";
+import { Home, Users, ClipboardCheck, QrCode, Settings } from "lucide-react";
 
 interface DockItem {
   id: string;
   icon: React.ReactNode;
   label: string;
-  onClick?: () => void;
-  active?: boolean;
-  children?: DockItem[];
 }
 
 interface DockProps {
   items: DockItem[];
+  onSelect: (id: string) => void;
   position?: "bottom" | "top" | "left" | "right";
-  onSelect?: (item: DockItem) => void;
 }
 
 const DOCK_POSITIONS = {
@@ -27,7 +22,7 @@ const DOCK_POSITIONS = {
   right: "right-0 top-1/2 -translate-y-1/2",
 };
 
-export default function Dock({ items, position = "bottom" }: DockProps) {
+export default function Dock({ items, onSelect, position = "bottom" }: DockProps) {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -43,10 +38,15 @@ export default function Dock({ items, position = "bottom" }: DockProps) {
     return () => document.removeEventListener("mousedown", handler);
   }, [hoveredItem]);
 
+  const handleItemClick = (id: string) => {
+    onSelect(id);
+    setHoveredItem(id);
+  };
+
   return (
     <div
       ref={dockRef}
-      className={`fixed ${DOCK_POSITIONS[position]} pointer-events-none z-50 transition-all duration-500 ease-out`}
+      className={`fixed ${DOCK_POSITIONS[position]} pointer-events-auto z-50 transition-all duration-500 ease-out`}
       style={{
         WebkitTapHighlightColor: "transparent",
       }}
@@ -55,7 +55,7 @@ export default function Dock({ items, position = "bottom" }: DockProps) {
         <div
           key={item.id}
           className={`relative group inline-flex items-center cursor-pointer ${hoveredItem === item.id ? "scale-105" : "scale-100"} transition-transform duration-150`}
-          onClick={() => item.onClick && item.onClick()}
+          onClick={() => handleItemClick(item.id)}
           onMouseEnter={() => setHoveredItem(item.id)}
           onMouseLeave={() => setHoveredItem(null)}
         >
@@ -73,5 +73,11 @@ export default function Dock({ items, position = "bottom" }: DockProps) {
   );
 }
 
-// Export types for use if needed
-export type { DockItem };
+// Items por defecto para el dashboard
+export const defaultDockItems = [
+  { id: "inicio", icon: <Home size={20} className="text-slate-300" />, label: "Inicio" },
+  { id: "padres", icon: <Users size={20} className="text-slate-300" />, label: "Padres" },
+  { id: "asistencia", icon: <ClipboardCheck size={20} className="text-slate-300" />, label: "Asistencia" },
+  { id: "qrs", icon: <QrCode size={20} className="text-slate-300" />, label: "QRs" },
+  { id: "config", icon: <Settings size={20} className="text-slate-300" />, label: "Configuración" },
+];

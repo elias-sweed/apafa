@@ -63,7 +63,7 @@ export default function Login() {
       toast.success("¡Bienvenido al sistema!");
       navigate('/dashboard');
     },
-// eslint-disable-line no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     onError: (_) => { 
       const newAttempts = attempts + 1;
       setAttempts(newAttempts);
